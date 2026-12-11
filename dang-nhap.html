@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Đăng Nhập Hệ Thống</title>
+<style>
+body{
+  background:#f2f2f2;
+  font-family:Tahoma,Arial,sans-serif;
+  font-size:14px; color:#000;
+  margin:0; padding:30px 12px;
+}
+.box{
+  max-width:380px; margin:0 auto;
+  background:#fff; border:1px solid #999;
+  padding:18px 18px 16px;
+}
+h1{font-size:18px; text-align:center; margin:4px 0 6px;}
+h2{font-size:16px; text-align:center; margin:2px 0 8px;}
+.sub{font-size:12px; color:#555; text-align:center; margin:0 0 14px;}
+.view[hidden]{display:none;}
+label{display:block; margin-bottom:10px; font-weight:bold; font-size:13px;}
+label span{display:block; margin-bottom:3px;}
+input[type=text],input[type=password],input[type=date]{
+  width:100%; box-sizing:border-box;
+  padding:6px 8px; border:1px solid #999; background:#fff;
+  font-family:inherit; font-size:13px;
+}
+input[readonly]{background:#eee; color:#333;}
+.btn{
+  display:block; width:100%; box-sizing:border-box;
+  padding:8px; margin-top:8px;
+  background:#3d6fb0; color:#fff;
+  border:1px solid #2f568c; font-family:inherit;
+  font-size:14px; font-weight:bold; cursor:pointer;
+}
+.btn.alt{background:#fff; color:#000; border:1px solid #999;}
+.two{display:flex; gap:10px;}
+.two .btn{margin-top:10px;}
+hr{border:0; border-top:1px solid #bbb; margin:14px 0;}
+.msg{font-size:13px; margin:8px 0 2px; min-height:16px;}
+.msg.ok{color:#0a7d28;}
+.msg.err{color:#c00000;}
+.msg.info{color:#3d6fb0;}
+.radio{font-weight:normal; display:inline-flex; gap:5px; margin:0 18px 6px 0; font-size:13px;}
+.dob{display:flex; gap:6px; align-items:center;}
+.dob input{width:64px;}
+.dob span{font-weight:bold;}
+.dob #regYear{width:90px;}
+.copy-row{display:flex; gap:6px;}
+.copy-row input{flex:1; min-width:0;}
+.copy-row button{padding:6px 10px; font-family:inherit; font-size:12px; cursor:pointer;}
+.foot{text-align:center; font-size:11px; color:#777; margin-top:12px;}
+</style>
+</head>
+<body>
+
+<div class="box">
+
+  <!-- Tab Đăng Nhập -->
+  <div id="vLogin" class="view">
+    <h1>ĐĂNG NHẬP HỆ THỐNG</h1>
+    <p class="sub">Bài thực hành Tin học lớp 12</p>
+
+    <form id="loginForm" novalidate>
+      <label>Tên đăng nhập
+        <input type="text" id="loginUser" autocomplete="username" placeholder="Nhập tên đăng nhập">
+      </label>
+      <label>Mật khẩu
+        <input type="password" id="loginPass" autocomplete="current-password" placeholder="Nhập mật khẩu">
+      </label>
+      <div class="msg" id="loginMsg"></div>
+      <button type="submit" class="btn">Đăng Nhập</button>
+    </form>
+
+    <hr>
+
+    <div class="two">
+      <button type="button" class="btn alt" id="goRegister">Đăng Ký Tài Khoản</button>
+      <button type="button" class="btn alt" id="goForgot">Quên Mật Khẩu</button>
+    </div>
+  </div>
+
+  <!-- Tab Đăng Ký -->
+  <div id="vRegister" class="view" hidden>
+    <h2>ĐĂNG KÝ TÀI KHOẢN</h2>
+
+    <form id="regForm" novalidate>
+      <label>Tên Học Sinh:
+        <input type="text" id="regName" autocomplete="name" placeholder="Ví dụ: Nguyễn Văn A">
+      </label>
+      <label>Tên Tài Khoản:
+        <input type="text" id="regUser" autocomplete="username" placeholder="Nhập tên tài khoản">
+      </label>
+      <label>Đăng Ký Mật Khẩu:
+        <input type="password" id="regPass" autocomplete="new-password" placeholder="Nhập mật khẩu">
+      </label>
+      <label>Ngày Sinh (dd/mm/yyyy):
+        <div class="dob">
+          <input type="text" id="regDay" inputmode="numeric" maxlength="2" placeholder="dd">
+          <span>/</span>
+          <input type="text" id="regMonth" inputmode="numeric" maxlength="2" placeholder="mm">
+          <span>/</span>
+          <input type="text" id="regYear" inputmode="numeric" maxlength="4" placeholder="yyyy">
+        </div>
+      </label>
+
+      <label>Giới tính:</label>
+      <label class="radio"><input type="radio" name="gender" value="Nam"> Nam</label>
+      <label class="radio"><input type="radio" name="gender" value="Nữ"> Nữ</label>
+
+      <label style="margin-top:10px">Dân Tộc:
+        <input type="text" id="regEthnic" placeholder="Ví dụ: Kinh">
+      </label>
+      <label>Nơi Cư Trú:
+        <input type="text" id="regAddress" placeholder="Số nhà, đường, phường/xã, huyện, tỉnh">
+      </label>
+
+      <div class="msg" id="regMsg"></div>
+      <button type="submit" class="btn">Hoàn Tất Đăng Ký</button>
+      <button type="button" class="btn alt" data-back>Quay Lại Đăng Nhập</button>
+    </form>
+  </div>
+
+  <!-- Tab Quên Mật Khẩu -->
+  <div id="vForgot" class="view" hidden>
+    <h2>QUÊN MẬT KHẨU</h2>
+    <p class="sub">Tài khoản mẫu của hệ thống, bấm Sao chép để lấy nhanh.</p>
+
+    <label>Tên đăng nhập:
+      <div class="copy-row">
+        <input type="text" id="copyUser" readonly value="hocsinhtruongTHPTminhlong">
+        <button type="button" data-copy="copyUser">Sao chép</button>
+      </div>
+    </label>
+    <label>Mật khẩu:
+      <div class="copy-row">
+        <input type="text" id="copyPass" readonly value="12345677@">
+        <button type="button" data-copy="copyPass">Sao chép</button>
+      </div>
+    </label>
+
+    <div class="msg" id="forgotMsg"></div>
+    <button type="button" class="btn alt" data-back>Quay Lại Đăng Nhập</button>
+  </div>
+
+</div>
+<p class="foot">Tin học 12 · HTML + CSS + JavaScript</p>
+
+<script>
+(function(){
+  var DEFAULT_USER = 'hocsinhtruongTHPTminhlong';
+  var DEFAULT_PASS = '12345677@';
+
+  var views = ['vLogin','vRegister','vForgot'];
+  function show(name){
+    views.forEach(function(id){ document.getElementById(id).hidden = (id !== name); });
+  }
+  function setMsg(id, text, cls){
+    var el = document.getElementById(id);
+    el.textContent = text;
+    el.className = 'msg ' + (cls || '');
+  }
+
+  document.getElementById('goRegister').addEventListener('click', function(){ show('vRegister'); setMsg('regMsg','',''); });
+  document.getElementById('goForgot').addEventListener('click', function(){ show('vForgot'); setMsg('forgotMsg','',''); });
+  document.querySelectorAll('[data-back]').forEach(function(b){
+    b.addEventListener('click', function(){ show('vLogin'); });
+  });
+
+  // Đăng nhập: so khớp tài khoản mặc định
+  document.getElementById('loginForm').addEventListener('submit', function(e){
+    e.preventDefault();
+    var u = document.getElementById('loginUser').value.trim();
+    var p = document.getElementById('loginPass').value;
+    if (u === DEFAULT_USER && p === DEFAULT_PASS){
+      setMsg('loginMsg', 'Đăng nhập thành công! Chào mừng bạn.', 'ok');
+    } else {
+      setMsg('loginMsg', 'Sai tên đăng nhập hoặc mật khẩu.', 'err');
+    }
+  });
+
+  // Tự viết hoa chữ cái đầu mỗi từ cho Tên Học Sinh
+  document.getElementById('regName').addEventListener('input', function(){
+    this.value = this.value
+      .toLowerCase()
+      .replace(/(^|\s)(\p{L})/gu, function(m, p1, p2){ return p1 + p2.toUpperCase(); });
+  });
+
+  // Ngày sinh dd/mm/yyyy: chỉ nhập số, tự thêm 0 và nhảy ô
+  var regDay = document.getElementById('regDay');
+  var regMonth = document.getElementById('regMonth');
+  var regYear = document.getElementById('regYear');
+
+  regDay.addEventListener('input', function(){
+    this.value = this.value.replace(/\D/g,'').slice(0,2);
+    if (this.value.length === 1 && Number(this.value) > 3){
+      this.value = '0' + this.value;
+      regMonth.focus();
+    } else if (this.value.length === 2){
+      regMonth.focus();
+    }
+  });
+  regMonth.addEventListener('input', function(){
+    this.value = this.value.replace(/\D/g,'').slice(0,2);
+    if (this.value.length === 1 && Number(this.value) > 1){
+      this.value = '0' + this.value;
+      regYear.focus();
+    } else if (this.value.length === 2){
+      regYear.focus();
+    }
+  });
+  regYear.addEventListener('input', function(){
+    this.value = this.value.replace(/\D/g,'').slice(0,4);
+  });
+  // Backspace ở ô trống thì lùi về ô trước
+  regMonth.addEventListener('keydown', function(e){
+    if (e.key === 'Backspace' && this.value === ''){ regDay.focus(); }
+  });
+  regYear.addEventListener('keydown', function(e){
+    if (e.key === 'Backspace' && this.value === ''){ regMonth.focus(); }
+  });
+
+  // Đăng ký: kiểm tra thông tin cơ bản
+  document.getElementById('regForm').addEventListener('submit', function(e){
+    e.preventDefault();
+    var name = document.getElementById('regName').value.trim();
+    var user = document.getElementById('regUser').value.trim();
+    var pass = document.getElementById('regPass').value;
+    if (!name || !user || !pass){
+      setMsg('regMsg', 'Vui lòng nhập Tên Học Sinh, Tên Tài Khoản và Mật khẩu.', 'err');
+      return;
+    }
+    if (pass.length < 6){
+      setMsg('regMsg', 'Mật khẩu cần ít nhất 6 ký tự.', 'err');
+      return;
+    }
+    var d = regDay.value, m = regMonth.value, y = regYear.value;
+    if (!d || !m || !y){
+      setMsg('regMsg', 'Vui lòng nhập đủ ngày, tháng, năm sinh (dd/mm/yyyy).', 'err');
+      return;
+    }
+    if (!(Number(d) >= 1 && Number(d) <= 31) || !(Number(m) >= 1 && Number(m) <= 12) || y.length !== 4){
+      setMsg('regMsg', 'Ngày sinh không hợp lệ: ngày 01–31, tháng 01–12, đủ 4 số năm.', 'err');
+      return;
+    }
+    setMsg('regMsg', 'Đăng ký thành công! Ngày sinh: ' + d + '/' + m + '/' + y + '. Bấm Quay Lại Đăng Nhập.', 'ok');
+  });
+
+  // Sao chép tài khoản, mật khẩu ở tab Quên Mật Khẩu
+  document.querySelectorAll('.copy-row button').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var input = document.getElementById(btn.getAttribute('data-copy'));
+      function done(){ setMsg('forgotMsg', 'Đã sao chép: ' + input.value, 'info'); }
+      if (navigator.clipboard && navigator.clipboard.writeText){
+        navigator.clipboard.writeText(input.value).then(done).catch(fallback);
+      } else { fallback(); }
+      function fallback(){
+        input.removeAttribute('readonly');
+        input.select();
+        try { document.execCommand('copy'); } catch (err){}
+        input.setAttribute('readonly', '');
+        done();
+      }
+    });
+  });
+})();
+</script>
+</body>
+</html>
